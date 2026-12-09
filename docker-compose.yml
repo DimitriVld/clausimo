@@ -1,0 +1,29 @@
+services:
+  db:                                   # la boîte de la base de données
+    image: pgvector/pgvector:pg17       # PostgreSQL, déjà prêt pour la recherche vectorielle
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}           # nom d'utilisateur simple : via .env
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}       # mot de passe simple : via .env
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - donnees:/var/lib/postgresql/data   # le « frigo » : les données survivent
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+
+  api:                                  # la boîte de ton API
+    build: ./backend                    # construite avec ton Dockerfile
+    env_file: ./backend/.env            # ta clé API, jamais dans l'image
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  donnees:

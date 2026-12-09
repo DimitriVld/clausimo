@@ -1,0 +1,32 @@
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Front (React / Vite)
+node_modules/
+dist/
+build/
+.vite/
+
+# Données générées en local
+*.db
+*.sqlite3
+data/index/
+
+# Éditeur et système
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db

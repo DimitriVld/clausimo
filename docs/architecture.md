@@ -1,0 +1,5 @@
+1.  Qui utilise l'application, et pour faire quoi ? L'application web sera utilisé par les propriétaires qui ont des biens immobilier en location et des locataires. Cette application servira à répondre en se basant sur des fichiers officiels aux questions des deux types utilisateurs. Elle utilise e RAG pour determiner la pertinence des informations trouvées
+
+1.  Qu'est-ce qui va changer souvent ? Le prompt changer rarement contrairement à la question qui changera à chaque utilisation, le LLm pourrait changer de temps en temps. Les données utilisées pour répondre changerons aussi, chaque année pour l'indice IRL par exemple.
+
+1.  Quelle est la solution la plus simple qui marche ? Dans la première version on partira sur les fiches concernants le montant des loyers donc une route et un calcul à faire. Des améliorations arriveront plus tard.
